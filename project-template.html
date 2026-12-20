@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Client website project — Leonardo Racheli</title>
+  <meta name="description" content="Deep dive on a client website project">
+  <meta name="theme-color" content="#F7F7F5">
+  <meta property="og:title" content="Client website project — Leonardo Racheli">
+  <meta property="og:description" content="Deep dive on a client website project">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+
+  <main class="cs">
+  <!--
+    TEMPLATE for a client website deep dive (Sacra, Simone Racheli, BdM Consulting...).
+    1) Copy this file to e.g. project-sacra.html and edit the text below.
+    2) Hero photo: images/hero-<client>.jpg (screenshot or mockup of the finished site works well).
+    3) Tools: edit data-project-tools in the "Tools used" section with the keys from js/tools.js.
+       To add a new tool, add its logo to images/tools/<key>.png and one line to js/tools.js.
+    4) "Added value" = things the client did not ask for but wanted. Keep it to 2-4 lines, factual.
+  -->
+  <header class="cs-hero">
+    <div class="cs-hero-bg"><div class="photo g6" data-label="images/hero-client.jpg"><img src="images/hero-client.jpg" alt="" loading="eager"></div></div>
+    <div class="cs-hero-shade"></div>
+    <div class="cs-hero-in">
+      <a href="activities.html" class="case-back cs-back">← Back</a>
+      <div class="cs-tags"><span class="cs-tag">Website</span><span class="cs-tag">E-commerce</span></div>
+      <h1 class="cs-title">Client name: one-line result</h1>
+      <div class="cs-facts">
+        <div class="cs-fact"><span>Client</span><b>Client name</b></div>
+        <div class="cs-fact"><span>Started</span><b>Month YYYY</b></div>
+        <div class="cs-fact"><span>Delivered</span><b>Month YYYY</b></div>
+        <div class="cs-fact"><span>Live site</span><b><a href="#" target="_blank" rel="noopener">client-site.com ↗</a></b></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-sec"><div class="cs-wrap cs-two"><p class="cs-label">Objective</p><div class="cs-lead reveal"><p>One or two sentences on what the client wanted to achieve and why it mattered to their business.</p></div></div></section>
+
+  <section class="cs-sec cs-alt"><div class="cs-wrap"><p class="cs-label">Requirements</p>
+    <ul class="cs-grid">
+      <li class="cs-card reveal"><span class="cs-n">01</span><p>First requirement from the client brief.</p></li>
+      <li class="cs-card reveal" style="--d:.08s"><span class="cs-n">02</span><p>Second requirement.</p></li>
+      <li class="cs-card reveal" style="--d:.16s"><span class="cs-n">03</span><p>Third requirement.</p></li>
+    </ul></div></section>
+
+  <section class="cs-sec"><div class="cs-wrap"><p class="cs-label">Timeline</p>
+    <ol class="cs-timeline reveal">
+      <li><b>Kick-off</b><span>Month YYYY</span></li>
+      <li><b>Design approved</b><span>Month YYYY</span></li>
+      <li><b>Build and content</b><span>Month YYYY</span></li>
+      <li><b>Launch</b><span>Month YYYY</span></li>
+    </ol></div></section>
+
+  <section class="cs-sec cs-alt"><div class="cs-wrap"><p class="cs-label">What I did</p>
+    <ul class="cs-grid">
+      <li class="cs-card reveal"><span class="cs-n">01</span><p>Delivered the core of the brief: structure, design and build.</p></li>
+      <li class="cs-card reveal" style="--d:.08s"><span class="cs-n">02</span><p>Another thing that was in scope.</p></li>
+    </ul>
+    <p class="cs-label cs-label-gap">Added value <span class="cs-hint">not requested, but useful</span></p>
+    <ul class="cs-extras"><li class="cs-extra reveal"><span class="cs-plus">+</span><div><b>Newsletter sign-up and welcome flow</b><p>Not in the brief: you will want it the day after launch.</p></div></li><li class="cs-extra reveal"><span class="cs-plus">+</span><div><b>Page speed pass and image pipeline</b><p>Core Web Vitals green on mobile.</p></div></li><li class="cs-extra reveal"><span class="cs-plus">+</span><div><b>Handover guide and a 30-minute training</b><p>So the team can edit content without me.</p></div></li></ul>
+  </div></section>
+
+  <section class="cs-sec"><div class="cs-wrap"><p class="cs-label">Tools used</p><!-- list the tools used on THIS project; keys come from js/tools.js (the "file" value) -->
+    <ul class="tools reveal" data-project-tools="figma,shopify,cloudflare,supabase,claude,stripe"></ul></div></section>
+
+  <section class="cs-gallery"><div class="cs-wrap"><p class="cs-label">Gallery</p>
+    <figure class="cs-shot reveal"><button type="button" data-lightbox data-src="images/client-1.jpg" data-caption="Home page" aria-label="Open image: Home page"><div class="photo g6" data-label="images/client-1.jpg"><img src="images/client-1.jpg" alt="Home page" loading="lazy"><span class="ph-glyph">1</span></div></button><figcaption>Home page</figcaption></figure>
+  </div></section>
+
+  <section class="cs-next"><div class="cs-wrap">
+    <div class="btn-row"><a href="https://calendly.com/leo-racheli/meet-with-leo" class="btn btn-light" target="_blank" rel="noopener">Book a call</a>
+    <a href="activities.html" class="btn btn-glass">Back to all projects</a></div>
+  </div></section>
+</main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year">2026</span> Leonardo Racheli · Roma · <a href="https://www.linkedin.com/in/leonardo-racheli" target="_blank" rel="noopener">LinkedIn</a></p></div>
+  </footer>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch light / dark"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+
+  <nav class="dock" aria-label="Primary">
+    <a class="dock-name" href="index.html"><span class="dock-avatar"><img src="images/leonardo-profile.jpg" alt="" onerror="this.remove()">LR</span><span>Hey! I'm Leonardo</span></a>
+    <div class="dock-nav">
+      <span class="dock-indicator" aria-hidden="true"></span>
+      <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg><span>My Journey</span></a>
+      <a href="experience.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Career</span></a>
+      <a href="goals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>My Goals</span></a>
+      <a href="activities.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>More</span></a>
+      <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+    </div>
+    <a href="https://calendly.com/leo-racheli/meet-with-leo" class="dock-cta" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+
+  <script src="js/main.js?v=14"></script>
+</body>
+</html>
