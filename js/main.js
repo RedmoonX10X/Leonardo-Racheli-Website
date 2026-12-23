@@ -8,6 +8,9 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root = document.documentElement;
+  // Italian pages live in it/ and load js/it.js, which sets window.I18N.
+  var ASSETS = root.lang === 'it' ? '../' : '';
+  var L = function (s) { return (window.I18N && window.I18N[s]) || s; };
 
   /* ---------- 1. Ambient mesh ---------- */
   function injectAmbient() {
@@ -167,7 +170,7 @@
     modal.innerHTML =
       '<div class="modal-panel">' +
       '<div class="modal-top"><p class="modal-title"></p><span class="modal-actions"></span>' +
-      '<button class="modal-close" type="button" aria-label="Close">✕</button></div>' +
+      '<button class="modal-close" type="button" aria-label="' + L('Close') + '">✕</button></div>' +
       '<div class="modal-body"></div></div>';
     document.body.appendChild(modal);
     modalTitle = modal.querySelector('.modal-title');
@@ -202,10 +205,10 @@
     document.querySelectorAll('[data-pdf]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var src = btn.getAttribute('data-pdf');
-        var title = btn.getAttribute('data-title') || 'Recommendation letter';
+        var title = btn.getAttribute('data-title') || L('Recommendation letter');
         openModal(title,
           '<iframe src="' + esc(src) + '#view=FitH" title="' + esc(title) + '"></iframe>',
-          '<a class="btn btn-glass" style="padding:8px 14px;font-size:13px" href="' + esc(src) + '" download>Download PDF</a>');
+          '<a class="btn btn-glass" style="padding:8px 14px;font-size:13px" href="' + esc(src) + '" download>' + L('Download PDF') + '</a>');
       });
     });
     // Image lightbox: <button data-lightbox data-src="images/x.jpg" data-caption="..." data-kicker="...">
@@ -233,10 +236,10 @@
   function toolTile(t) {
     var sp = document.createElement('span'); sp.className = 'tl';
     var em = document.createElement('em'); em.textContent = t.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2); sp.appendChild(em);
-    var img = new Image(); img.alt = ''; img.src = 'images/tools/' + t.file + '.png';
+    var img = new Image(); img.alt = ''; img.src = ASSETS + 'images/tools/' + t.file + '.png';
     img.onload = function () { sp.classList.add('ok'); };
     img.onerror = function () {
-      if (img.src.slice(-4) === '.png') { img.src = 'images/tools/' + t.file + '.svg'; } else { img.remove(); }
+      if (img.src.slice(-4) === '.png') { img.src = ASSETS + 'images/tools/' + t.file + '.svg'; } else { img.remove(); }
     };
     sp.appendChild(img);
     return sp;
@@ -369,7 +372,7 @@
         });
       }
     });
-    var hint = document.createElement('div'); hint.className = 'stop-hint'; hint.innerHTML = 'Scroll<i></i>';
+    var hint = document.createElement('div'); hint.className = 'stop-hint'; hint.innerHTML = L('Scroll') + '<i></i>';
     stops[0].appendChild(hint);
     var routeLinks = Array.prototype.slice.call(document.querySelectorAll('.route a'));
     var bar = document.querySelector('.route-bar i');
@@ -459,7 +462,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     var apply = function (t) {
       root.setAttribute('data-theme', t);
-      btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-label', L(t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
       if (meta) meta.setAttribute('content', t === 'dark' ? '#0A1214' : '#F7F7F5');
     };
     apply(root.getAttribute('data-theme') || 'light');
