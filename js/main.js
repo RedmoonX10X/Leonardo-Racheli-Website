@@ -9,7 +9,7 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root = document.documentElement;
 
-  /* ---------- 1. Ambient mesh + SVG refraction filter ---------- */
+  /* ---------- 1. Ambient mesh ---------- */
   function injectAmbient() {
     if (!document.querySelector('.ambient')) {
       var amb = document.createElement('div');
@@ -18,27 +18,6 @@
       amb.innerHTML = '<span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>';
       document.body.prepend(amb);
     }
-
-    // SVG displacement filter used for true optical refraction on the dock,
-    // popovers and modals. Only Chromium renders url() inside backdrop-filter;
-    // Safari / Firefox keep the plain blur(24px) saturate(190%) fallback.
-    var svgNS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('width', '0');
-    svg.setAttribute('height', '0');
-    svg.style.position = 'absolute';
-    svg.innerHTML =
-      '<filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>' +
-      '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>' +
-      '</filter>';
-    document.body.appendChild(svg);
-
-    var isChromium = !!window.chrome && /Chrome|Chromium|Edg/.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent);
-    var supportsUrl = window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#lg-refract)');
-    if (isChromium && supportsUrl && !reduceMotion) root.classList.add('lg-refract');
   }
 
   /* ---------- 2. Photo slots: graceful placeholders ---------- */
@@ -334,14 +313,20 @@
     globe.addEventListener('pointermove', function (e) { if (!drag) return; vy = (e.clientX - lx) * 0.0016; vx = (e.clientY - ly) * 0.0016; ay += (e.clientX - lx) * 0.006; ax = Math.max(-1.1, Math.min(1.1, ax + (e.clientY - ly) * 0.006)); lx = e.clientX; ly = e.clientY; });
     var up = function () { drag = false; globe.classList.remove('grab'); };
     globe.addEventListener('pointerup', up); globe.addEventListener('pointercancel', up);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(globe);
-    (function loop() {
-      if (visible && !document.hidden) {
-        if (!drag && hov < 0) { ay += vy; ax += vx; vx *= 0.95; vy += (0.004 - vy) * 0.02; ax += (-0.35 - ax) * 0.01; }
-        draw();
-      }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      wire.style.animationPlayState = visible ? '' : 'paused';
+      if (visible && !running) { running = true; requestAnimationFrame(loop); }
+    }, { threshold: 0 }).observe(globe);
+    // Runs only while the globe is on screen
+    var running = true;
+    function loop() {
+      if (!visible) { running = false; return; }
+      if (!drag && hov < 0) { ay += vy; ax += vx; vx *= 0.95; vy += (0.004 - vy) * 0.02; ax += (-0.35 - ax) * 0.01; }
+      draw();
       requestAnimationFrame(loop);
-    })();
+    }
+    requestAnimationFrame(loop);
   }
 
   /* ---------- Goals: year-by-year sliding track ---------- */
@@ -400,36 +385,44 @@
       stops.forEach(function (s) { s.classList.add('in'); });
     }
 
+    var stick = parseFloat(getComputedStyle(stops[0]).top) || 0;
     var ticking = false;
     var update = function () {
       ticking = false;
       var vh = window.innerHeight;
       var active = 0;
+      // Read every position first, then write: mixing the two forces a re-layout per stop
+      // (bottom minus height = the top before the shrink effect, which scales from the bottom edge)
+      var rects = stops.map(function (s) {
+        var r = s.getBoundingClientRect(), h = s.offsetHeight;
+        return { top: r.bottom - h, bottom: r.bottom, height: h };
+      });
+      var small = mobile.matches;
       stops.forEach(function (s, i) {
-        var r = s.getBoundingClientRect();
+        var r = rects[i], next = rects[i + 1];
         if (r.top < vh * 0.55) active = i;
         if (reduceMotion) return;
+        var covered = !small && next && next.top <= 0.5;
+        var idle = r.bottom <= 0 || r.top >= vh || covered;
+        s.classList.toggle('is-idle', !!idle);
+        // Off screen: settle once, then leave it alone
+        if (idle && s._idle) return;
+        s._idle = idle;
         s.style.setProperty('--sp', Math.max(-1, Math.min(1, r.top / vh)).toFixed(3));
         // parallax on the photo
-        var bg = s.firstElementChild;
-        if (r.bottom > 0 && r.top < vh) {
-          var p = (r.top + r.height / 2 - vh / 2) / vh;
-          bg.style.setProperty('--py', (p * -60).toFixed(1) + 'px');
-        }
+        var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+        s.firstElementChild.style.setProperty('--py', (p * -60).toFixed(1) + 'px');
         // older stops shrink and dim as the next one slides over them
-        var next = stops[i + 1];
-        if (next && !mobile.matches) {
-          var nTop = next.getBoundingClientRect().top;
-          var stick = parseFloat(getComputedStyle(next).top) || 0;
-          var t = 1 - Math.min(Math.max((nTop - stick) / (vh * 0.7), 0), 1);
+        if (next && !small) {
+          var t = 1 - Math.min(Math.max((next.top - stick) / (vh * 0.7), 0), 1);
           s.style.transform = 'scale(' + (1 - 0.05 * t).toFixed(4) + ')';
           s.style.setProperty('--dim', (0.55 * t).toFixed(3));
         } else { s.style.transform = ''; s.style.setProperty('--dim', 0); }
       });
       routeLinks.forEach(function (l, i) { l.classList.toggle('on', i === active); });
       if (bar) {
-        var first = stops[0].getBoundingClientRect().top;
-        var last = stops[stops.length - 1].getBoundingClientRect();
+        var first = rects[0].top;
+        var last = rects[rects.length - 1];
         var total = (last.bottom - first) - vh * 0.5;
         var prog = Math.min(Math.max((vh * 0.35 - first) / Math.max(total, 1), 0), 1);
         bar.parentNode.style.setProperty('--p', prog.toFixed(3));
