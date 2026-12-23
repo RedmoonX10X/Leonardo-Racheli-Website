@@ -31,6 +31,7 @@ window.TOOLS = [
 /* Tools used only on specific projects (not shown on the globe).
    Add a logo as images/tools/<file>.png and the letter tile is replaced automatically. */
 window.TOOLS_EXTRA = [
+  { name: 'Canva', file: 'canva', desc: 'Quick, polished visuals, decks and social graphics.' },
   { name: 'Slack', file: 'slack', desc: 'Team chat for quick decisions and daily coordination.' },
   { name: 'Atlassian Suite', file: 'atlassian', desc: 'Jira, Confluence and related tools for planning and documentation.' },
   { name: 'SQL', file: 'sql', desc: 'Asking databases precise questions to get the numbers I need.' },
