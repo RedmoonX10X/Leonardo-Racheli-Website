@@ -839,6 +839,24 @@ html[data-theme="dark"] .theme-toggle .i-sun { opacity: 1; transform: none; }
 html[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(60deg) scale(.6); }
 html:not([data-theme="dark"]) .theme-toggle .i-sun { opacity: 0; }
 
+/* ---------- Language switch (EN / IT) ---------- */
+.lang-switch {
+  position: fixed; top: 16px; right: 68px; z-index: 110;
+  height: 44px; padding: 4px; border-radius: 999px;
+  display: flex; align-items: center;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; text-decoration: none;
+  color: var(--text-2);
+  background: var(--glass-fill-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(190%); backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inner), var(--glass-shadow);
+  transition: transform 0.4s var(--spring);
+}
+.lang-switch:hover { transform: scale(1.05); }
+.lang-switch:active { transform: scale(0.96); }
+.lang-switch span { display: grid; place-items: center; min-width: 34px; height: 100%; border-radius: 999px; }
+.lang-switch .on { background: var(--text); color: var(--bg); }
+
 
 /* ============================================================
    Round 2
